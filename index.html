@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Văn phòng Hoàng Anh Mobile</title>
+<meta name="theme-color" content="#0f2a5c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3efe6,#14161c);--ink:light-dark(#16181d,#eef0f4);--mute:light-dark(#5d6270,#a3a9b6);--card:light-dark(#fff,#1e2129);--line:light-dark(#ddd6c6,#2c303a);--y:#ffd400;--navy:#0f2a5c;--red:#e5484d;--green:#2fa36b;--blue:#3b82f6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+a{color:var(--blue)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{background:var(--navy);color:#fff;padding:14px 16px}
+.hw{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between}
+h1{font-size:clamp(22px,3.6vw,34px);line-height:1.1;margin:0;font-weight:800}
+h1 b{color:var(--y)}
+.who{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px;color:#c9d3ea}
+.btn{border:0;border-radius:10px;padding:10px 14px;font-weight:600;min-height:44px;background:rgba(255,255,255,.12);color:#fff}
+.btn.y{background:var(--y);color:#111}.btn.g{background:var(--green);color:#fff}.btn.r{background:var(--red);color:#fff}.btn.b{background:var(--blue);color:#fff}.btn.l{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+.kpis{display:flex;gap:8px;flex-wrap:wrap;max-width:1240px;margin:10px auto 0}
+.kpi{background:rgba(255,255,255,.08);border-radius:10px;padding:5px 12px;font-size:14px}
+.kpi b{font-size:19px;margin-right:6px}.kpi.r b{color:#ff9a9d}.kpi.a b{color:#ffd27a}.kpi.g b{color:#8fe3b4}
+main{max-width:1240px;margin:auto;padding:16px;display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:16px}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+.map{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.map svg{display:block;width:100%;height:auto}
+.desk{cursor:pointer}.desk:hover .top,.desk.sel .top{stroke:var(--blue);stroke-width:4}
+.bob{animation:bob 2.4s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-3px)}}
+.dots circle{animation:bl 1.2s infinite}.dots circle:nth-child(2){animation-delay:.2s}.dots circle:nth-child(3){animation-delay:.4s}@keyframes bl{50%{opacity:.2}}
+.rl{font:600 13px "Be Vietnam Pro",sans-serif;fill:#6b5f45}.nm{font:700 14px "Be Vietnam Pro",sans-serif;fill:#16181d}.sm{font:600 11px "Be Vietnam Pro",sans-serif}
+aside{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;align-self:start}
+aside h2{margin:0;font-size:22px}
+.role{color:var(--mute);font-size:14px;margin:2px 0 10px}
+.task{border-top:1px solid var(--line);padding:10px 0;cursor:pointer}
+.task .t{font-weight:600}
+.s{display:inline-block;font-size:12px;font-weight:700;border-radius:20px;padding:2px 9px;margin:4px 6px 4px 0}
+.task p{margin:3px 0;font-size:14px;color:var(--mute)}
+.empty{color:var(--mute);font-size:14px}
+.board{max-width:1240px;margin:0 auto 28px;padding:0 16px}
+.board h3{margin:6px 0 10px;font-size:20px}
+.cols{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+@media(max-width:900px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.col{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;min-height:80px}
+.col h4{margin:0 0 4px;font-size:14px;display:flex;justify-content:space-between}
+.chip{background:var(--bg);border:0;border-radius:8px;padding:7px 9px;margin-top:6px;font-size:13px;width:100%;text-align:left;color:var(--ink)}
+.chip b{display:block;font-size:12px;color:var(--mute)}
+dialog{border:0;border-radius:16px;padding:0;width:min(640px,96vw);max-height:92vh;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(10,15,30,.55)}
+.dh{position:sticky;top:0;background:var(--card);padding:14px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px}
+.dh h3{margin:0;font-size:19px}
+.db{padding:14px 16px;overflow:auto}
+label{display:block;font-size:14px;font-weight:600;margin:10px 0 4px}
+input,select,textarea{width:100%;font-size:16px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:44px}
+textarea{min-height:80px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.kv{font-size:14px;margin:6px 0}.kv b{display:block;color:var(--mute);font-size:12px;font-weight:600}
+.hist{font-size:13px;color:var(--mute);border-left:3px solid var(--line);padding-left:10px;margin:4px 0}
+.msg{font-size:14px;margin-top:8px}
+.center{min-height:100vh;display:grid;place-items:center;padding:20px;background:var(--navy);color:#fff;text-align:center}
+.center .box{max-width:420px}
+.center h1{margin-bottom:10px}
+.center p{color:#c9d3ea}
+.gbtn{background:#fff;color:#222;border:0;border-radius:12px;padding:14px 20px;font-weight:700;font-size:17px;min-height:52px;display:inline-flex;gap:10px;align-items:center}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<div id="login" class="center hide"><div class="box">
+ <h1>Văn phòng <b>Hoàng Anh Mobile</b></h1>
+ <p>Nơi sếp và các trợ lý giao việc, báo cáo và duyệt việc.</p>
+ <button class="gbtn" id="glogin" type="button"><svg width="20" height="20" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.5 30.2 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.8 6C12.3 13.4 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.6c0-1.6-.1-3.1-.4-4.6H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.5 5.8c4.4-4 6.8-10 6.8-17.1z"/><path fill="#FBBC05" d="M10.4 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.8-6C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.7l7.8-6z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.8 2.3-8.4 2.3-6.3 0-11.7-3.9-13.6-9.6l-7.8 6C6.6 42.6 14.6 48 24 48z"/></svg>Đăng nhập bằng Google</button>
+ <p id="lmsg"></p>
+</div></div>
+
+<div id="app" class="hide">
+<header>
+ <div class="hw">
+  <h1>Văn phòng <b>Hoàng Anh Mobile</b></h1>
+  <div class="who"><span id="me"></span><button class="btn y" id="newBtn" type="button">+ Giao việc</button><button class="btn" id="outBtn" type="button">Đăng xuất</button></div>
+ </div>
+ <div class="kpis" id="kpis"></div>
+</header>
+<main>
+ <div class="map"><svg id="map" viewBox="0 0 1000 640" role="img" aria-label="Sơ đồ văn phòng"></svg></div>
+ <aside id="panel"></aside>
+</main>
+<section class="board"><h3>Bảng việc</h3><div class="cols" id="cols"></div></section>
+</div>
+
+<dialog id="dlg"><div class="dh"><h3 id="dt"></h3><button class="btn l" id="dx" type="button">Đóng</button></div><div class="db" id="dbody"></div></dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.47.10/dist/umd/supabase.min.js"></script>
+<script>
+{
+const URL='https://zqdqfvgowomblwakywqw.supabase.co';
+const KEY='sb_publishable_dMwOQEIdOOSqh7VDFO1gTw_DyPENvrL';
+const sb=supabase.createClient(URL,KEY,{auth:{persistSession:true,detectSessionInUrl:true,flowType:'pkce'}});
+const ST={'Mới':'#3b82f6','Đang làm':'#f5a524','Chờ kiểm tra':'#c99a06','Cần duyệt':'#e5484d','Bị từ chối':'#9b5de5','Hoàn thành':'#2fa36b','Tạm dừng':'#8b93a1'};
+const COLS=['Mới','Đang làm','Chờ kiểm tra','Cần duyệt','Bị từ chối','Hoàn thành'];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=d=>d?new Date(d).toLocaleString('vi-VN',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'';
+let me=null,members=[],tasks=[],sel=null;
+
+const POS={boss:{x:70,y:70},coord:{x:330,y:70},content:{x:600,y:70}};
+const EXTRA=[
+ {name:'Nv sapo',x:90,y:330},{name:'nv quản trị web',x:250,y:330},{name:'nv Facebook',x:410,y:330},{name:'nv preny',x:570,y:330},
+ {name:'Nv cập nhật giá',x:90,y:480},{name:'nv cập nhật tin tức',x:250,y:480},{name:'NV tự động hóa',x:410,y:480}];
+const ROLE={'Sếp':'Giao việc, duyệt, quyết định cuối','Claude':'Điều phối, website, giá, bảo hành, kiểm tra kết quả','Minh Anh':'Fanpage 8 bài/ngày, TikTok 20:00, nháp trả lời Google Maps'};
+
+async function boot(){
+ const {data:{session}}=await sb.auth.getSession();
+ if(!session){show('login');return}
+ const {data:m}=await sb.from('members').select('*').eq('active',true);
+ const email=(session.user.email||'').toLowerCase();
+ me=(m||[]).find(x=>x.email===email);
+ if(!me){show('login');$('lmsg').textContent='Tài khoản '+email+' chưa được cấp quyền vào văn phòng. Nhờ sếp thêm vào danh sách thành viên.';$('glogin').textContent='Đăng nhập tài khoản khác';await sb.auth.signOut();return}
+ members=m;show('app');
+ $('me').textContent=me.name+' · '+email;
+ sel=sel||me.name;
+ await load();
+ sb.channel('t').on('postgres_changes',{event:'*',schema:'public',table:'tasks'},load).subscribe();
+}
+function show(w){$('login').classList.toggle('hide',w!=='login');$('app').classList.toggle('hide',w!=='app')}
+async function load(){
+ const {data,error}=await sb.from('tasks').select('*').order('created_at',{ascending:false});
+ if(!error)tasks=data;render();
+}
+const isSep=()=>me&&me.role==='sep';
+function mine(name){
+ if(name==='Sếp')return tasks.filter(t=>t.status==='Cần duyệt'||t.assignee==='Sếp');
+ return tasks.filter(t=>t.assignee===name||(t.assigner===name&&t.status==='Chờ kiểm tra'));
+}
+function state(name){
+ const t=mine(name);
+ if(name==='Sếp')return t.length?{x:t.length+' cần duyệt',c:'#e5484d'}:{x:'Không có gì chờ',c:'#2fa36b'};
+ const a=t.filter(r=>r.assignee===name);
+ if(a.some(r=>r.status==='Đang làm'))return {x:'Đang làm',c:'#f5a524',busy:1};
+ const n=a.filter(r=>r.status==='Mới'||r.status==='Bị từ chối').length;
+ if(n)return {x:n+' việc mới',c:'#3b82f6'};
+ if(t.some(r=>r.assigner===name&&r.status==='Chờ kiểm tra'))return {x:'Cần kiểm tra',c:'#c99a06',busy:1};
+ if(a.some(r=>r.status==='Cần duyệt'))return {x:'Chờ sếp duyệt',c:'#e5484d'};
+ return {x:'Rảnh',c:'#2fa36b'};
+}
+function person(name,p,color,live){
+ const s=live?state(name):null;
+ const bub=s?`<g transform="translate(${p.x+44},${p.y-34})"><rect x="-4" y="-16" rx="10" width="${s.x.length*7+24}" height="24" fill="#fff" stroke="${s.c}" stroke-width="2"/><circle cx="7" cy="-4" r="5" fill="${s.c}"/><text x="16" y="1" class="sm" style="fill:${s.c}">${esc(s.x)}</text></g>`:'';
+ const dots=s&&s.busy?`<g class="dots" transform="translate(${p.x+60},${p.y+56})"><circle r="3" fill="#555"/><circle cx="9" r="3" fill="#555"/><circle cx="18" r="3" fill="#555"/></g>`:'';
+ return `<g class="desk${sel===name?' sel':''}" data-n="${esc(name)}" tabindex="0" role="button" aria-label="${esc(name)}"><g class="bob"><circle cx="${p.x+40}" cy="${p.y+10}" r="15" fill="${color}"/><rect x="${p.x+24}" y="${p.y+20}" width="32" height="26" rx="10" fill="${color}" opacity=".85"/><circle cx="${p.x+35}" cy="${p.y+8}" r="2.4" fill="#fff"/><circle cx="${p.x+45}" cy="${p.y+8}" r="2.4" fill="#fff"/></g><rect class="top" x="${p.x}" y="${p.y+40}" width="80" height="36" rx="6" fill="#c89b62" stroke="#9c7442" stroke-width="2"/><rect x="${p.x+24}" y="${p.y+44}" width="32" height="20" rx="3" fill="#2b2f3a"/><rect x="${p.x+27}" y="${p.y+47}" width="26" height="14" fill="${color}" opacity=".6"/><text x="${p.x+40}" y="${p.y+94}" text-anchor="middle" class="nm">${esc(name)}</text>${dots}${bub}</g>`;
+}
+function drawMap(){
+ const bg=`<defs><pattern id="tl" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#efe4cf"/><path d="M40 0H0V40" fill="none" stroke="#e2d4b8" stroke-width="2"/></pattern><pattern id="cp" width="20" height="20" patternUnits="userSpaceOnUse"><rect width="20" height="20" fill="#dfe8f5"/><circle cx="10" cy="10" r="1.5" fill="#c6d4ea"/></pattern></defs><rect width="1000" height="640" fill="url(#tl)"/>
+ <rect x="20" y="20" width="230" height="230" rx="10" fill="#fff7d6" stroke="#b39b5b" stroke-width="3"/><text x="36" y="44" class="rl">Phòng sếp</text>
+ <rect x="270" y="20" width="250" height="230" rx="10" fill="#fdeee7" stroke="#b39b5b" stroke-width="3"/><text x="286" y="44" class="rl">Bàn điều phối</text>
+ <rect x="540" y="20" width="440" height="230" rx="10" fill="url(#cp)" stroke="#b39b5b" stroke-width="3"/><text x="556" y="44" class="rl">Phòng nội dung</text>
+ <rect x="20" y="270" width="720" height="350" rx="10" fill="#eef6f1" stroke="#b39b5b" stroke-width="3"/><text x="36" y="294" class="rl">Khu project ChatGPT (chưa nhận việc qua văn phòng)</text>
+ <rect x="760" y="270" width="220" height="350" rx="10" fill="#e9e9ef" stroke="#b39b5b" stroke-width="3"/><text x="776" y="294" class="rl">Phòng máy n8n</text>
+ <g><circle cx="860" cy="130" r="34" fill="#7cb26a"/><circle cx="880" cy="110" r="22" fill="#94c780"/><rect x="848" y="160" width="24" height="26" rx="4" fill="#a0673a"/></g>
+ <g><rect x="800" y="400" width="40" height="90" rx="4" fill="#2b2f3a"/><rect x="848" y="400" width="40" height="90" rx="4" fill="#2b2f3a"/>${[0,1,2,3,4].map(i=>`<rect x="806" y="${408+i*16}" width="28" height="8" rx="2" fill="${i%2?'#ea4b71':'#4ade80'}" class="bob"/><rect x="854" y="${408+i*16}" width="28" height="8" rx="2" fill="${i%2?'#4ade80':'#ea4b71'}"/>`).join('')}<text x="844" y="512" text-anchor="middle" class="nm">n8n</text></g>
+ <g transform="translate(800,560)"><rect width="140" height="40" rx="6" fill="#ffd400"/><text x="70" y="25" text-anchor="middle" class="sm" style="fill:#111">73 CMT8, Cần Thơ</text></g>`;
+ const live=members.filter(m=>POS[m.desk]).map(m=>person(m.name,POS[m.desk],m.color,true)).join('');
+ const extra=EXTRA.map(e=>person(e.name,e,'#10a37f',false)).join('');
+ $('map').innerHTML=bg+live+extra;
+}
+function badge(s){return `<span class="s" style="background:${ST[s]||'#888'}22;color:${ST[s]||'#888'}">${esc(s)}</span>`}
+function panel(){
+ const m=members.find(x=>x.name===sel);
+ if(!m){$('panel').innerHTML=`<h2>${esc(sel)}</h2><p class="role">Project ChatGPT. Chưa nhận việc qua văn phòng.</p>`;return}
+ const t=mine(sel);
+ $('panel').innerHTML=`<h2>${esc(m.name)}</h2><p class="role">${esc(ROLE[m.name]||m.role)}</p>`+(t.length?t.map(r=>`<div class="task" data-id="${r.id}"><div class="t">${esc(r.code)} · ${esc(r.title)}</div>${badge(r.status)}<span class="s" style="color:var(--mute)">${esc(r.assigner)} → ${esc(r.assignee)}</span><p>Hạn ${esc(fmt(r.due_at))}${r.report?' · '+esc(r.report.slice(0,90))+(r.report.length>90?'…':''):''}</p></div>`).join(''):'<p class="empty">Chưa có việc nào.</p>');
+}
+function board(){
+ $('cols').innerHTML=COLS.map(c=>{const t=tasks.filter(r=>r.status===c);return `<div class="col"><h4><span style="color:${ST[c]}">${c}</span><span>${t.length}</span></h4>${t.slice(0,12).map(r=>`<button type="button" class="chip" data-id="${r.id}"><b>${esc(r.code)} · ${esc(r.assignee)}</b>${esc(r.title)}</button>`).join('')}</div>`}).join('');
+ const n=s=>tasks.filter(r=>r.status===s).length;
+ $('kpis').innerHTML=`<span class="kpi"><b>${tasks.length}</b>việc</span><span class="kpi a"><b>${n('Mới')+n('Đang làm')}</b>đang mở</span><span class="kpi r"><b>${n('Cần duyệt')}</b>cần duyệt</span><span class="kpi a"><b>${n('Chờ kiểm tra')}</b>chờ kiểm tra</span><span class="kpi g"><b>${n('Hoàn thành')}</b>hoàn thành</span>`;
+}
+function render(){drawMap();panel();board()}
+
+function openDlg(title,html){$('dt').textContent=title;$('dbody').innerHTML=html;$('dlg').showModal()}
+$('dx').onclick=()=>$('dlg').close();
+
+function newTask(){
+ const opts=members.filter(m=>m.name!==me.name).map(m=>`<option>${esc(m.name)}</option>`).join('');
+ const d=new Date(Date.now()+864e5);d.setHours(18,0,0,0);
+ const local=new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,16);
+ openDlg('Giao việc mới',`<form id="nf">
+ <label for="f_to">Người nhận</label><select id="f_to" required>${opts}</select>
+ <label for="f_title">Tên việc</label><input id="f_title" required placeholder="VD: Lên lịch 8 bài Fanpage ngày 24/12">
+ <label for="f_goal">Mục tiêu, kết quả cần có</label><textarea id="f_goal" required></textarea>
+ <label for="f_src">Nguồn kiểm tra</label><input id="f_src" placeholder="VD: Meta Business Suite">
+ <label for="f_perm">Quyền được làm / không được làm</label><textarea id="f_perm" placeholder="ĐƯỢC: … KHÔNG: …"></textarea>
+ <label for="f_due">Hạn chót</label><input id="f_due" type="datetime-local" value="${local}" required>
+ <div class="row"><button class="btn y" type="submit">Giao việc</button></div><p class="msg" id="nmsg"></p></form>`);
+ $('nf').onsubmit=async e=>{e.preventDefault();$('nmsg').textContent='Đang giao…';
+  const {data,error}=await sb.from('tasks').insert({assigner:me.name,assignee:$('f_to').value,title:$('f_title').value.trim(),goal:$('f_goal').value.trim(),sources:$('f_src').value.trim()||null,permissions:$('f_perm').value.trim()||null,due_at:new Date($('f_due').value).toISOString()}).select().single();
+  if(error){$('nmsg').textContent='Lỗi: '+error.message;return}
+  $('dlg').close();sel=data.assignee;await load();
+ };
+}
+async function detail(id){
+ const r=tasks.find(t=>t.id==id);if(!r)return;
+ const {data:ev}=await sb.from('task_events').select('*').eq('task_id',id).order('at',{ascending:false});
+ const amAssignee=me.name===r.assignee, amAssigner=me.name===r.assigner;
+ let act='';
+ if(amAssignee&&!['Hoàn thành'].includes(r.status)){
+  act+=`<label for="u_rep">Báo cáo của ${esc(me.name)}</label><textarea id="u_rep">${esc(r.report)}</textarea>
+  <label for="u_ev">Bằng chứng: link</label><input id="u_ev" value="${esc(r.evidence_url)}" placeholder="https://…">
+  <label for="u_file">hoặc ảnh chụp</label><input id="u_file" type="file" accept="image/*,application/pdf">
+  <div class="row"><button class="btn b" data-st="Đang làm" type="button">Đang làm</button><button class="btn y" data-st="Chờ kiểm tra" type="button">Xong, chờ kiểm tra</button><button class="btn r" data-st="Cần duyệt" type="button">Cần sếp duyệt</button></div>`;
+ }
+ if((isSep()&&(r.status==='Cần duyệt'||r.status==='Chờ kiểm tra'))||(amAssigner&&!isSep()&&r.status==='Chờ kiểm tra')){
+  act+=`<label for="b_note">${isSep()?'Ghi chú của sếp':'Kết quả kiểm tra'}</label><textarea id="b_note"></textarea><div class="row">`+
+  (r.status==='Cần duyệt'?`<button class="btn g" data-dec="ok" type="button">Duyệt, làm tiếp</button>`:`<button class="btn g" data-dec="done" type="button">Nghiệm thu, hoàn thành</button>`)+
+  `<button class="btn r" data-dec="no" type="button">${r.status==='Cần duyệt'?'Từ chối':'Chưa đạt, làm lại'}</button></div>`;
+ }
+ const ev2=(ev||[]).map(e=>`<div class="hist"><b>${esc(fmt(e.at))}</b> · ${esc(e.actor)}: ${esc(e.action)}${e.note?' — '+esc(e.note.slice(0,160)):''}</div>`).join('');
+ const evid=r.evidence_url?(r.evidence_url.startsWith('https://')?`<a href="${esc(r.evidence_url)}" target="_blank" rel="noopener">Mở bằng chứng</a>`:`<a href="#" id="sig">Xem ảnh bằng chứng</a>`):'—';
+ openDlg(r.code+' · '+r.title,`${badge(r.status)}<span class="s" style="color:var(--mute)">${esc(r.assigner)} → ${esc(r.assignee)} · hạn ${esc(fmt(r.due_at))}</span>
+ <div class="kv"><b>Mục tiêu</b>${esc(r.goal)||'—'}</div>
+ <div class="kv"><b>Nguồn kiểm tra</b>${esc(r.sources)||'—'}</div>
+ <div class="kv"><b>Quyền được làm / không được làm</b>${esc(r.permissions)||'—'}</div>
+ <div class="kv"><b>Báo cáo</b>${esc(r.report)||'—'}</div>
+ <div class="kv"><b>Bằng chứng</b>${evid}</div>
+ ${r.check_result?`<div class="kv"><b>Kết quả kiểm tra (${esc(r.checked_by)})</b>${esc(r.check_result)}</div>`:''}
+ ${r.boss_note?`<div class="kv"><b>Ghi chú của sếp</b>${esc(r.boss_note)}</div>`:''}
+ ${act}<p class="msg" id="umsg"></p><h4>Lịch sử</h4>${ev2||'<p class="empty">Chưa có.</p>'}`);
+ const sig=$('sig');if(sig)sig.onclick=async e=>{e.preventDefault();const {data}=await sb.storage.from('bang-chung').createSignedUrl(r.evidence_url,600);if(data)window.open(data.signedUrl,'_blank')};
+ $('dbody').querySelectorAll('[data-st]').forEach(b=>b.onclick=async()=>{
+  $('umsg').textContent='Đang lưu…';let ev=$('u_ev').value.trim()||null;const f=$('u_file').files[0];
+  if(f){const path=r.code+'/'+Date.now()+'-'+f.name.replace(/[^\w.\-]/g,'_');const up=await sb.storage.from('bang-chung').upload(path,f);if(up.error){$('umsg').textContent='Lỗi tải ảnh: '+up.error.message;return}ev=path}
+  const {error}=await sb.from('tasks').update({status:b.dataset.st,report:$('u_rep').value.trim()||null,evidence_url:ev}).eq('id',r.id);
+  if(error){$('umsg').textContent='Lỗi: '+error.message;return}$('dlg').close();load();
+ });
+ $('dbody').querySelectorAll('[data-dec]').forEach(b=>b.onclick=async()=>{
+  const note=$('b_note').value.trim();const stamp=new Date().toLocaleString('vi-VN',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+  const d=b.dataset.dec;let up;
+  if(isSep()){up={status:d==='ok'?'Mới':d==='done'?'Hoàn thành':(r.status==='Cần duyệt'?'Tạm dừng':'Bị từ chối'),boss_note:`Sếp ${d==='ok'?'duyệt':d==='done'?'nghiệm thu':'từ chối'} ${stamp}${note?': '+note:''}`};if(d==='done')up.checked_by='Sếp'}
+  else up={status:d==='done'?'Hoàn thành':'Bị từ chối',checked_by:me.name,check_result:`${stamp}: ${note||(d==='done'?'Đạt':'Chưa đạt')}`};
+  $('umsg').textContent='Đang lưu…';const {error}=await sb.from('tasks').update(up).eq('id',r.id);
+  if(error){$('umsg').textContent='Lỗi: '+error.message;return}$('dlg').close();load();
+ });
+}
+$('map').addEventListener('click',e=>{const g=e.target.closest('.desk');if(g){sel=g.dataset.n;render();if(innerWidth<900)$('panel').scrollIntoView({behavior:'smooth'})}});
+$('map').addEventListener('keydown',e=>{if(e.key==='Enter'){const g=e.target.closest('.desk');if(g){sel=g.dataset.n;render()}}});
+$('panel').addEventListener('click',e=>{const t=e.target.closest('.task');if(t)detail(t.dataset.id)});
+$('cols').addEventListener('click',e=>{const t=e.target.closest('.chip');if(t)detail(t.dataset.id)});
+$('newBtn').onclick=newTask;
+$('outBtn').onclick=async()=>{await sb.auth.signOut();location.reload()};
+$('glogin').onclick=()=>sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname,queryParams:{prompt:'select_account'}}});
+sb.auth.onAuthStateChange((ev)=>{if(ev==='SIGNED_IN'&&!me)boot()});
+boot();
+}
+</script>
+</body>
+</html>
